@@ -238,6 +238,7 @@
 | 类型 | 名称 | 链接 |
 |------|------|------|
 | 简历与面试 | Tech Interview Handbook（英文，思路可借鉴） | https://www.techinterviewhandbook.org/ |
+| 进阶题库 | 266 道生产工程、系统设计、评测、安全与 Runtime 追问 | [AI Agent 进阶面试题库](/interview/07-进阶题库) |
 | 行为面试 | STAR 方法（维基或中文优质博客） | https://en.wikipedia.org/wiki/Situation,_task,_action,_result |
 | 项目展示 | GitHub README 最佳实践（清晰截图、架构、运行步骤） | 参考高星开源项目 README |
 | 刷题补充 | 若目标岗位考算法，按需 LeetCode 中等题为主 | https://leetcode.cn/ |

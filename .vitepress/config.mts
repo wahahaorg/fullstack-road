@@ -83,7 +83,8 @@ export default withMermaid(defineConfig({
         items: [
           { text: '学习路线图', link: '/interview/00-学习路线图' },
           { text: '面试八股文总目录（200+ 题）', link: '/interview/01-面试八股文' },
-          { text: '项目面试问答集（100+ 题）', link: '/interview/06-面试问答集' },
+          { text: '进阶题库（266 题）', link: '/interview/07-进阶题库' },
+          { text: '项目面试问答集（92 题）', link: '/interview/06-面试问答集' },
           { text: '简历模板', link: '/interview/04-简历模板' },
           { text: 'STAR 面试稿', link: '/interview/05-STAR面试稿' },
         ]
@@ -280,11 +281,27 @@ export default withMermaid(defineConfig({
               { text: '09 Prompt 工程', link: '/interview/01-面试八股文/09-Prompt工程' },
             ]
           },
+          {
+            text: '进阶题库（266 题）',
+            collapsed: true,
+            items: [
+              { text: '总目录与使用建议', link: '/interview/07-进阶题库' },
+              { text: '01 Agent 基础与工具调用（Q1–20）', link: '/interview/07-进阶题库/01-Agent基础与工具调用' },
+              { text: '02 上下文、记忆与 RAG（Q21–30）', link: '/interview/07-进阶题库/02-上下文记忆与RAG' },
+              { text: '03 模型工程、评测与稳定性（Q31–53）', link: '/interview/07-进阶题库/03-模型工程评测与稳定性' },
+              { text: '04 规划、多智能体与场景设计（Q54–83）', link: '/interview/07-进阶题库/04-规划多智能体与场景设计' },
+              { text: '05 项目复盘、Runtime 与可靠性（Q84–120）', link: '/interview/07-进阶题库/05-项目复盘与Runtime' },
+              { text: '06 编排、可靠性与安全（Q121–176）', link: '/interview/07-进阶题库/06-编排可靠性与安全' },
+              { text: '07 上下文、交互与训练（上，Q177–217）', link: '/interview/07-进阶题库/07-上下文交互与训练-上' },
+              { text: '08 上下文、交互与训练（下，Q218–257）', link: '/interview/07-进阶题库/08-上下文交互与训练-下' },
+              { text: '09 模型基础、指标与延伸阅读（Q258–266）', link: '/interview/07-进阶题库/09-模型基础与速查' },
+            ]
+          },
           { text: '企业招聘分析', link: '/interview/02-企业招聘分析' },
           { text: '开源项目学习笔记', link: '/interview/03-开源项目学习笔记' },
           { text: '简历模板', link: '/interview/04-简历模板' },
           { text: 'STAR 面试稿', link: '/interview/05-STAR面试稿' },
-          { text: '项目面试问答集（100+ 题）', link: '/interview/06-面试问答集' },
+          { text: '项目面试问答集（92 题）', link: '/interview/06-面试问答集' },
         ]
       },
       {
