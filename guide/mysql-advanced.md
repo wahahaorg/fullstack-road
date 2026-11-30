@@ -72,20 +72,21 @@ WHERE o.status = 'paid';
 
 | 条件位置 | INNER JOIN | LEFT JOIN |
 |---|---|---|
-| 写在 `ON` | 结果相同 | 保留左表全部行，条件只决定右表是否匹配 |
-| 写在 `WHERE` | 结果相同 | 退化成 INNER JOIN（除 `IS NULL` 判断外） |
+| 写在 `ON` | 结果相同 | 决定哪些行能匹配；未匹配的左表行仍保留，右表列填 NULL |
+| 写在 `WHERE` | 结果相同 | 决定连接后哪些行最终返回；能否保留未匹配行取决于条件对 NULL 的判断 |
 
-唯一该把右表条件写进 `WHERE` 的场景是**反连接**——故意找"右表没有匹配"的行：
+右表条件也可以有意写在 `WHERE` 里。比如做**反连接**：用 `o.id IS NULL` 找没有匹配订单的用户（假设 `orders.id` 是非空主键），再用 `u.city = '北京'` 只保留北京用户（假设 `users` 有 `city` 列）：
 
 ```sql
--- 从没下过单的用户
+-- 在北京且从没下过单的用户
 SELECT u.id, u.name
 FROM users u
 LEFT JOIN orders o ON o.user_id = u.id
-WHERE o.id IS NULL;
+WHERE u.city = '北京'
+  AND o.id IS NULL;
 ```
 
-> ⚠️ 左表自己的过滤条件（`u.city = '北京'`）写在 `WHERE` 里是对的，也更利于优化器提前过滤、缩小驱动表。规则是：**左表条件放 WHERE，右表条件放 ON。**
+如果把 `u.city = '北京'` 移到 `ON`，外地用户不会被排除，只会匹配不到订单。他们的 `o.id` 会被填成 NULL，反而会通过 `WHERE o.id IS NULL` 的筛选。判断条件放哪儿，看它是要**限制匹配**，还是要**筛掉最终结果中的行**。
 
 ### 自连接
 
